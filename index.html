@@ -1,263 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="images/favicon-32x32.png" type="image/png" />
-    <title>About Us | Dream Farm</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link
-      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
-    <style>
-      :root {
-        --primary: #1a2a80;
-        --secondary: #7a85c1;
-        --accent: #b2b0e8;
-      }
-      body {
-        font-family: "Segoe UI", sans-serif;
-      }
-      .navbar {
-        background-color: var(--primary);
-      }
-      .navbar a {
-        color: white !important;
-      }
-      /* Animate the navbar on page load */
-      .custom-navbar {
-        background-color: var(
-          --primary
-        ); /* Adjust to match Dream Farm's theme */
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        animation: slideDown 0.6s ease-in-out;
-        transition: background-color 0.3s ease-in-out;
-        z-index: 999;
-      }
-
-      @keyframes slideDown {
-        from {
-          transform: translateY(-100%);
-          opacity: 0;
-        }
-        to {
-          transform: translateY(0);
-          opacity: 1;
-        }
-      }
-
-      /* Navbar link hover effect */
-      .navbar-nav .nav-link {
-        color: #ffffff;
-        position: relative;
-        transition: color 0.3s ease-in-out;
-      }
-
-      .navbar-nav .nav-link::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: -4px;
-        width: 0%;
-        height: 2px;
-        background-color: #b2b0e8; /* highlight color */
-        transition: width 0.3s ease;
-      }
-
-      .navbar-nav .nav-link:hover {
-        color: #b2b0e8;
-      }
-
-      .navbar-nav .nav-link:hover::after {
-        width: 100%;
-      }
-
-      /* Active link customization */
-      .navbar-nav .nav-link.active {
-        color: #7a85c1 !important;
-      }
-
-      .header {
-        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)),
-          url("images/about\ image.png") no-repeat center center/cover;
-        color: white;
-        padding: 4rem 1rem;
-        text-align: center;
-        margin-top: 50px;
-      }
-      .header h1 {
-        font-size: 3rem;
-      }
-      .contact-section {
-        background-color: #f8f9fa;
-        padding: 4rem 1rem;
-      }
-      .form-control,
-      .btn {
-        border-radius: 0.5rem;
-      }
-
-      .social-icons a {
-        color: white;
-        font-size: 1.5rem;
-        margin-right: 15px;
-        transition: color 0.3s ease-in-out;
-      }
-      .social-icons a:hover {
-        color: var(--accent);
-      }
-      .footer {
-        background-color: var(--primary);
-        color: white;
-        padding: 30px 0;
-      }
-
-      .footer {
-        background-color: var(--primary);
-        color: white;
-        padding: 30px 0;
-      }
-      .footer a {
-        color: white;
-      }
-      .footer i {
-        color: white;
-        margin-right: 15px;
-      }
-      .contact-info i {
-        color: #28a745;
-        margin-right: 10px;
-      }
-      #button {
-        background-color: #7a85c1;
-        border: none;
-      }
-      #button:hover {
-        background-color: #b2b0e8;
-        border: none;
-      }
-      i {
-        color: #1a2a80;
-      }
-    </style>
-  </head>
-  <body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light d-flex align-items-center justify-content-center" style="min-height:100vh;">
+  <div class="card shadow p-4" style="max-width: 500px; width:100%;">
+    <h2 class="mb-4 text-center">Contact Us</h2>
     
-    <!-- Header Section -->
-    <section class="header animate__animated animate__fadeInDown">
-      <h1>About Dream Farm</h1>
-      <p class="lead mt-3">
-        We are passionate about quality fish farming and sustainable aquaculture
-        practices.
+    <form 
+      name="contact" 
+      method="POST" 
+      data-netlify="true" 
+      action="thank-you.html" 
+      netlify-honeypot="bot-field"
+    >
+      <!-- Netlify required hidden field -->
+      <input type="hidden" name="form-name" value="contact">
+
+      <!-- Honeypot field (hidden from users) -->
+      <p class="d-none">
+        <label>Don’t fill this out: <input name="bot-field"></label>
       </p>
-    </section>
 
-    <!-- Contact and Info Section -->
-    <section class="contact-section container">
-      <div class="row g-4">
-        <div class="col-md-6 animate__animated animate__fadeInLeft">
-          <h3 class="mb-4" style="color: #1a2a80">Who We Are</h3>
-          <p>
-            Dream Farm is a dedicated fish farming business focused on producing
-            high-quality fresh and smoked catfish. Our goal is to supply hotels,
-            restaurants, events, and individuals with healthy, affordable fish
-            sourced from clean and well-managed ponds. We believe in making
-            quality protein more accessible while supporting sustainable
-            aquaculture practices.
-          </p>
-
-          <h5 class="mt-4" style="color: #1a2a80">Contact Information</h5>
-          <p>
-            <i class="fas fa-map-marker-alt"></i> No2 St. Lawrence Street,
-            Ovwor, Ughelli South, Delta State
-          </p>
-          <p>
-            <i class="fas fa-phone"></i>
-            <a href="tel:08151450371">08151450371</a>
-          </p>
-          <p>
-            <i class="fab fa-whatsapp"></i>
-            <a href="https://wa.me/2349078012393" target="_blank"
-              >Chat on WhatsApp</a
-            >
-          </p>
-          <div class="social-icons mt-3">
-            <a href="https://facebook.com" target="_blank"
-              ><i class="bi bi-facebook"></i
-            ></a>
-            <a href="https://t.me" target="_blank"
-              ><i class="bi bi-telegram"></i
-            ></a>
-            <a href="https://instagram.com" target="_blank"
-              ><i class="bi bi-instagram"></i
-            ></a>
-          </div>
-        </div>
-
-        <!-- Netlify Form -->
-        <div class="col-md-6 animate__animated animate__fadeInRight">
-          <h3 class="mb-4" style="color: #1a2a80">Send Us a Message</h3>
-          <form
-            name="contact"
-            action="thank-you.html"
-            method="POST"
-            data-netlify="true"
-          >
-            <div class="mb-3">
-              <input
-                type="text"
-                name="name"
-                class="form-control"
-                placeholder="Your Name"
-                required
-              />
-            </div>
-            <div class="mb-3">
-              <input
-                type="email"
-                name="email"
-                class="form-control"
-                placeholder="Your Email"
-                required
-              />
-            </div>
-            <div class="mb-3">
-              <textarea
-                name="message"
-                class="form-control"
-                placeholder="Your Message"
-                rows="5"
-                required
-              ></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary w-100" id="button">
-              Submit
-            </button>
-          </form>
-        </div>
+      <div class="mb-3">
+        <input 
+          type="text" 
+          name="name" 
+          class="form-control" 
+          placeholder="Your Name" 
+          required
+        />
       </div>
-    </section>
 
-    
+      <div class="mb-3">
+        <input 
+          type="email" 
+          name="email" 
+          class="form-control" 
+          placeholder="Your Email" 
+          required
+        />
+      </div>
 
-    <!-- JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-    <script>
-      AOS.init();
-    </script>
-    <script>
-      // Auto-update the footer year
-      document.getElementById("currentYear").textContent =
-        new Date().getFullYear();
-    </script>
-  </body>
+      <div class="mb-3">
+        <textarea 
+          name="message" 
+          class="form-control" 
+          placeholder="Your Message" 
+          rows="5" 
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">
+        Submit
+      </button>
+    </form>
+  </div>
+</body>
 </html>
